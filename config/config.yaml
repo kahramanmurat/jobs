@@ -1,0 +1,96 @@
+# Job Market Analytics Configuration
+
+# API Configuration
+apis:
+  adzuna:
+    base_url: "https://api.adzuna.com/v1/api/jobs"
+    rate_limit_delay: 1.0
+    enabled: true
+
+  themuse:
+    base_url: "https://www.themuse.com/api/public"
+    rate_limit_delay: 0.5
+    enabled: true
+
+# ETL Pipeline Configuration
+pipeline:
+  # Search queries
+  queries:
+    - "data engineer"
+    - "data analyst"
+    - "data scientist"
+    - "machine learning engineer"
+    - "software engineer"
+    - "backend developer"
+    - "frontend developer"
+    - "full stack developer"
+    - "devops engineer"
+    - "cloud engineer"
+
+  # Locations to search
+  locations:
+    - "New York"
+    - "San Francisco"
+    - "Seattle"
+    - "Austin"
+    - "Boston"
+    - "Chicago"
+    - "Denver"
+    - "Remote"
+
+  # Pagination
+  max_pages_per_query: 5
+  results_per_page: 50
+
+  # Schedule (cron format)
+  schedule: "0 6 * * *"  # Daily at 6 AM
+  timezone: "America/New_York"
+
+# Database Configuration
+database:
+  pool_size: 5
+  max_overflow: 10
+  pool_pre_ping: true
+  echo: false
+
+# Data Processing Configuration
+processing:
+  # Minimum required fields
+  required_fields:
+    - title
+    - company
+
+  # Salary validation
+  min_salary: 10000
+  max_salary: 1000000
+
+  # Text cleaning
+  remove_html: true
+  remove_extra_whitespace: true
+
+  # Deduplication
+  deduplicate_by:
+    - source
+    - job_id
+
+# Dashboard Configuration
+dashboard:
+  default_days_back: 30
+  max_results_display: 100
+  refresh_interval: 3600  # seconds
+
+  # Chart colors
+  colors:
+    primary: "#667eea"
+    secondary: "#764ba2"
+    success: "#86efac"
+    info: "#60a5fa"
+    warning: "#fbbf24"
+    danger: "#f87171"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan> - <level>{message}</level>"
+  rotation: "500 MB"
+  retention: "10 days"
